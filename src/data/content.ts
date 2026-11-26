@@ -4,6 +4,7 @@ import type {
   Experience,
   NavigationItem,
   Profile,
+  Project,
   SkillCategory,
 } from "@/types/content";
 
@@ -15,7 +16,7 @@ export const profile: Profile = {
   summary: [
     "Issu d’un parcours en Data Science et BI, je me suis spécialisé en Data Engineering autour des technologies Azure et Snowflake.",
     "J’interviens sur l’industrialisation des traitements, les pipelines de données et l’automatisation des déploiements.",
-    "Ainsi que sur l'automatisation de la data gouvernance et la fiabilisation des indicateurs.",
+    "J’automatise également les processus de gouvernance des données et contribue à la fiabilisation des indicateurs.",
   ],
   location: "Île-de-France",
   workMode: "Télétravail ou présentiel",
@@ -29,8 +30,9 @@ export const profile: Profile = {
 export const site = {
   title: "David Delhaye — Data Engineer",
   description:
-    "David Delhaye, Data Engineer spécialisé en Data Engineering autour des technologies Azure et Snowflake.",
+    "David Delhaye, Data Engineer spécialisé en Azure et Snowflake : pipelines de données, industrialisation et gouvernance.",
   locale: "fr_FR",
+  url: "https://thankful-bay-02bde2103.2.azurestaticapps.net",
 };
 
 export const navigation: NavigationItem[] = [
@@ -39,7 +41,7 @@ export const navigation: NavigationItem[] = [
   { label: "Parcours", href: "#experiences" },
   { label: "Expertise", href: "#competences" },
   { label: "Projets", href: "#projets" },
-  { label: "Blog", href: "#journal" },
+  { label: "Photographie", href: "#journal" },
   { label: "Formation", href: "#formations" },
   { label: "Contact", href: "#contact" },
 ];
@@ -48,9 +50,6 @@ export const interfaceLabels = {
   skipToContent: "Aller au contenu principal",
   mainNavigation: "Navigation principale",
   mobileNavigation: "Navigation mobile",
-  sectionNavigation: "Navigation entre les sections",
-  previousSection: "Section précédente",
-  nextSection: "Section suivante",
   openMenu: "Ouvrir le menu",
   closeMenu: "Fermer le menu",
   viewExperience: "Voir mon parcours",
@@ -63,9 +62,7 @@ export const interfaceLabels = {
   contactKicker: "Un projet data à structurer ?",
   contactHeadline: "Parlons data.",
   contactIntro: "Échangeons sur vos enjeux de plateforme, de migration ou d’industrialisation.",
-  projectsSoonTitle: "Projets personnels",
-  projectsSoonMessage: "Cette section sera bientôt créée.",
-  comingSoon: "Bientôt",
+  projectTechnologies: "Technologies du projet",
   showMissions: "Voir les missions",
   hideMissions: "Masquer les missions",
   profileStatementLead: "Je transforme les besoins data en systèmes",
@@ -77,14 +74,25 @@ export const sectionContent = {
   experience: { index: "03", title: "Parcours" },
   skills: { index: "04", title: "Expertise" },
   projects: { index: "05", title: "Projets" },
-  journal: { index: "06", title: "Blog" },
+  journal: { index: "06", title: "Photographie" },
   education: { index: "07", title: "Formation" },
   contact: { index: "08", title: "Contact" },
 };
 
 export const profileFocus = ["Data Science", "BI", "Data Engineering"];
 
-// BLOG — VOYAGE AU JAPON
+// PROJETS — descriptif fondé sur le README et les composants du dépôt riftlab-ai.
+export const projects: Project[] = [
+  {
+    name: "Riftlab AI",
+    category: "Data Engineering · League of Legends",
+    description:
+      "Une plateforme d’analyse de parties de League of Legends : collecte des données via l’API Riot Games avec Python et Azure Functions, stockage dans Azure Blob Storage, puis transformation dans Snowflake avec dbt. Un tableau de bord Streamlit permet de suivre les performances d’un joueur, de comparer ses champions et de consulter son historique. Le pipeline intègre des contrôles d’intégrité, une traçabilité des exécutions et la reprise des traitements.",
+    technologies: ["Python", "API Riot Games", "Azure Functions", "Azure Blob Storage", "Snowflake", "dbt", "Streamlit"],
+  },
+];
+
+// PHOTOGRAPHIE — VOYAGE AU JAPON
 export const japanTravel = {
   category: "Carnet photographique",
   title: "Voyage au Japon",
@@ -110,7 +118,7 @@ export const experiences: Experience[] = [
     role: "Data Engineer",
     company: "Franprix",
     location: "Ivry-sur-Seine",
-    period: "Depuis nov. 2023 (2 ans ½)",
+    period: "Depuis nov. 2023",
     missions: [
       "Migration de solutions Data On-Premise vers Azure (Azure DevOps, Azure Pipelines).",
       "Industrialisation des déploiements via Azure Artifacts et développement d’images Docker.",
@@ -125,7 +133,7 @@ export const experiences: Experience[] = [
     role: "Consultant Confirmé Data Scientist",
     company: "Orange Business Services",
     location: "Paris, France",
-    period: "De juin 2022 à oct. 2023 (1 an+)",
+    period: "De juin 2022 à oct. 2023",
     missions: [
       "Conception de pipelines de données avec PySpark.",
       "Développement et déploiement d’environnements Docker.",
@@ -138,7 +146,7 @@ export const experiences: Experience[] = [
     role: "Data Scientist",
     company: "Iliad / Free",
     location: "Paris, France",
-    period: "De nov. 2019 à juin 2022 (2 ans ½)",
+    period: "De nov. 2019 à juin 2022",
     missions: [
       "Conception de bases de données analytiques et de tableaux de bord décisionnels sous Tableau.",
       "Réalisation d’études ad hoc et développement de modèles de Machine Learning.",
@@ -150,7 +158,7 @@ export const experiences: Experience[] = [
     role: "Mentor – Parcours Data Engineer",
     company: "OpenClassrooms",
     location: "Paris",
-    period: "Depuis oct. 2025 (10 mois)",
+    period: "Depuis oct. 2025",
     missions: [
       "Coaching : définition d’objectifs, cadrage de sprints et suivi de la progression pour booster l’autonomie des apprenants.",
       "Transmission des bonnes pratiques sur Python, SQL, la modélisation de données et le software engineering (Git, Clean Code).",

@@ -60,15 +60,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .overflow-wrap-anywhere { overflow-wrap: anywhere; }
 
 .panel-section {
-  min-height: 100dvh;
-  padding-top: clamp(8rem, 14vh, 10rem) !important;
-  padding-bottom: clamp(6rem, 10vh, 8rem) !important;
+  padding-block: clamp(5rem, 10vw, 8rem);
 }
 
-.deck-panel {
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-}
+#accueil { padding-top: clamp(9rem, 14vw, 12rem); }
+
+summary::-webkit-details-marker { display: none; }
+
+body:has(.mobile-menu[open]) { overflow: hidden; }
+
+.mobile-menu::backdrop { background: var(--blue-deep); }
 
 @keyframes float-orb {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }

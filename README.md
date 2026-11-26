@@ -31,7 +31,7 @@ Dans le terminal, placez-vous dans le dossier du projet, puis lancez :
 npm install
 ```
 
-Cette commande lit `package.json` et télécharge Next.js, React, Tailwind CSS, Lucide et Motion. Elle crée un dossier `node_modules` qu’il ne faut pas modifier manuellement.
+Cette commande lit `package.json` et télécharge Next.js, React, Tailwind CSS et Lucide. Elle crée un dossier `node_modules` qu’il ne faut pas modifier manuellement.
 
 ## 3. Lancer le site localement
 
@@ -53,9 +53,18 @@ npm run brave
 
 N’ouvrez pas un fichier `index.html` directement dans Brave : ce portfolio utilise Next.js et doit être affiché depuis l’adresse locale ouverte par cette commande.
 
-Le portfolio est organisé en écrans successifs : utilisez le menu, les flèches placées en bas au centre ou les touches gauche et droite du clavier pour changer de section. La ligne bleue sous le menu indique votre progression. Sur les petits écrans, une section peut défiler intérieurement si son contenu dépasse la hauteur disponible.
+Le portfolio se parcourt avec un défilement naturel. Les liens du menu mènent aux sections et le menu indique la section visible. Les liens directs et les boutons précédent/suivant du navigateur conservent le fonctionnement natif des ancres. Le menu mobile utilise une fenêtre modale native : Échap le ferme et le focus reste à l’intérieur tant qu’il est ouvert.
 
-Dans le parcours professionnel, les missions restent repliées par défaut. Cliquez sur une expérience pour afficher ou masquer son détail.
+Dans le parcours professionnel, les missions utilisent des accordéons natifs, accessibles avec Entrée et Espace. Plusieurs expériences peuvent rester ouvertes.
+
+Pour prévisualiser la version de production :
+
+```bash
+npm run build
+npm run start
+```
+
+`npm run start` sert le dossier `out` sur `http://127.0.0.1:3000`. La variable `PORT` permet de choisir un autre port.
 
 ## 4. Arrêter le serveur
 
@@ -104,15 +113,15 @@ Supprimez la compétence avec ses guillemets et la virgule voisine. Ne supprimez
 
 ## 8. Espace Projets
 
-L’espace Projets affiche volontairement le message « Cette section sera bientôt créée. ».
+L’espace Projets présente **Riftlab AI** : ingestion Riot Games avec Python/Azure Functions, stockage Azure Blob, transformations Snowflake/dbt et dashboard Streamlit. Le descriptif est fondé sur le README et les composants du dépôt local `riftlab-ai`.
 
-Le texte se trouve dans `src/data/content.ts`, dans `projectsSoonTitle` et `projectsSoonMessage`. La vraie structure des projets pourra être ajoutée lorsque les premiers contenus seront disponibles.
+Le tableau `projects` dans `src/data/content.ts` contient le nom, la catégorie, le descriptif et les technologies. Les expériences conservent uniquement leurs dates ; aucun résultat chiffré non vérifié n’est ajouté.
 
-## 9. Espace Blog
+## 9. Espace Photographie
 
-L’espace Blog contient une rubrique **Voyage au Japon** alimentée par `japanTravel` dans `src/data/content.ts`.
+L’espace Photographie contient une rubrique **Voyage au Japon** alimentée par `japanTravel` dans `src/data/content.ts`.
 
-Les images optimisées utilisées par le site sont `public/japon-feuillage.jpg` et `public/japon-lanterne.jpg`. Pour modifier un titre, une légende ou un texte alternatif, éditez simplement l’objet `japanTravel`.
+Les originaux sont `public/profile.jpeg`, `public/japon-feuillage.jpg` et `public/japon-lanterne.jpg`. Le site sert leurs variantes WebP depuis `public/images`, selon la taille de l’écran. Après remplacement d’un original, lancez `npm run images:optimize` et versionnez les variantes générées. Les largeurs sont partagées avec `next.config.ts`. Pour modifier un titre, une légende ou un texte alternatif, éditez l’objet `japanTravel`.
 
 ## 10. Modifier les coordonnées
 
@@ -166,11 +175,13 @@ Enfin, créez la version de production :
 npm run build
 ```
 
-La publication est prête lorsque les trois commandes se terminent sans erreur.
+Les trois commandes doivent se terminer sans erreur. Vérifiez également le rendu mobile et bureau, la navigation au clavier et les liens avant publication.
 
 ## 14. Déployer sur Azure Static Web Apps
 
-Le dépôt est relié à la ressource Azure Static Web Apps `Portfolio`. La GitHub Action située dans `.github/workflows` construit une exportation statique Next.js dans le dossier `out`, puis la publie automatiquement.
+Le dépôt est relié à la ressource Azure Static Web Apps `Portfolio`. La GitHub Action située dans `.github/workflows` utilise Node.js 24, installe les dépendances avec `npm ci`, exécute ESLint et TypeScript, puis construit une exportation statique Next.js dans le dossier `out`. Azure publie cet export après réussite des contrôles, sans reconstruire l’application.
+
+L’URL de référence est centralisée dans `src/lib/site-url.ts`, avec l’adresse Azure existante comme valeur par défaut. `NEXT_PUBLIC_SITE_URL` peut la remplacer lors d’un changement de domaine. Elle alimente la canonique, les métadonnées de partage, le sitemap et robots.txt.
 
 Chaque mise à jour envoyée sur la branche `main` déclenche un nouveau déploiement. Le site de production est disponible à l’adresse [thankful-bay-02bde2103.2.azurestaticapps.net](https://thankful-bay-02bde2103.2.azurestaticapps.net/).
 
@@ -218,7 +229,12 @@ git revert IDENTIFIANT
 
 - `src/data/content.ts` : toutes les informations affichées.
 - `src/app/globals.css` : couleurs et styles globaux.
-- `src/components/portfolio/FluidPortfolio.tsx` : mise en page, navigation et animations ; à modifier seulement si vous connaissez React.
+- `src/components/portfolio/FluidPortfolio.tsx` : assemblage des sections.
+- `src/components/portfolio/PortfolioSections.tsx` : contenu rendu côté serveur et accordéons natifs.
+- `src/components/portfolio/Header.tsx` : suivi de la section visible et menu mobile accessible.
+- `src/components/portfolio/SectionHeading.tsx` : titres de section.
+- `src/lib/site-url.ts` : URL commune au référencement.
+- `src/lib/image-loader.ts` : choix des variantes d’image statiques.
 - `public/profile.jpeg` : photo de profil.
 - `public/CV_DELHAYE.pdf` : CV téléchargeable.
 - `package.json` : commandes et liste des dépendances.

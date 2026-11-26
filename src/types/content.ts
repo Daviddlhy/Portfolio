@@ -44,3 +44,10 @@ export type ContactItem = {
   href?: string;
   external?: boolean;
 };
+
+export type Project = {
+  name: string;
+  category: string;
+  description: string;
+  technologies: string[];
+};
