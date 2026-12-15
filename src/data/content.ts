@@ -14,9 +14,9 @@ export const profile: Profile = {
   initials: "DD",
   title: "Data Engineer",
   summary: [
-    "Issu d’un parcours en Data Science et BI, je me suis spécialisé en Data Engineering autour des technologies Azure et Snowflake.",
-    "J’interviens sur l’industrialisation des traitements, les pipelines de données et l’automatisation des déploiements.",
-    "J’automatise également les processus de gouvernance des données et contribue à la fiabilisation des indicateurs.",
+    "Je conçois et industrialise des pipelines de données sur Azure et Snowflake, de l’ingestion à la mise en production.",
+    "Après un parcours en data science et en BI, je me suis spécialisé dans l’ingénierie des données. Chez Franprix, j’automatise les déploiements et je contrôle la cohérence des indicateurs.",
+    "En parallèle, j’accompagne les futurs Data Engineers dans leur formation chez OpenClassrooms.",
   ],
   location: "Île-de-France",
   workMode: "Télétravail ou présentiel",
@@ -27,22 +27,30 @@ export const profile: Profile = {
   cv: "/CV_DELHAYE.pdf",
 };
 
+export const certification = {
+  title: "Claude Certified Associate",
+  level: "Foundations",
+  issuer: "Anthropic",
+  image: "/claude-associate-foundations.png",
+  url: "https://www.credly.com/badges/972db8c7-77d9-44b8-a7f9-6a7a6e23cdcb/linked_in_profile",
+  description: "Cette certification porte sur l’utilisation professionnelle de Claude, le choix du modèle, la formulation des consignes et l’évaluation des réponses dans un cadre responsable.",
+  verify: "Vérifier sur Credly",
+};
+
 export const site = {
   title: "David Delhaye — Data Engineer",
-  description:
-    "David Delhaye, Data Engineer spécialisé en Azure et Snowflake : pipelines de données, industrialisation et gouvernance.",
+  description: "David Delhaye, Data Engineer spécialisé en Azure et Snowflake, certifié Claude Certified Associate – Foundations par Anthropic. Parcours, projets et contact.",
   locale: "fr_FR",
   url: "https://thankful-bay-02bde2103.2.azurestaticapps.net",
 };
 
 export const navigation: NavigationItem[] = [
   { label: "Accueil", href: "#accueil" },
-  { label: "Profil", href: "#a-propos" },
   { label: "Parcours", href: "#experiences" },
   { label: "Expertise", href: "#competences" },
   { label: "Projets", href: "#projets" },
-  { label: "Photographie", href: "#journal" },
   { label: "Formation", href: "#formations" },
+  { label: "Photo", href: "#journal" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -52,34 +60,30 @@ export const interfaceLabels = {
   mobileNavigation: "Navigation mobile",
   openMenu: "Ouvrir le menu",
   closeMenu: "Fermer le menu",
-  viewExperience: "Voir mon parcours",
+  viewProjects: "Voir mes projets",
   contactMe: "Me contacter",
   downloadCv: "Télécharger le CV",
   backToTop: "Retour en haut",
   availability: "Disponible pour de nouveaux projets",
-  experienceIntro: "Quatre expériences entre Data Engineering, Data Science et transmission.",
-  skillsIntro: "Des outils choisis pour construire, automatiser et fiabiliser les plateformes data.",
-  contactKicker: "Un projet data à structurer ?",
+  experienceHighlight: "Plus de 6 ans dans la data",
+  stack: "Technologies principales",
   contactHeadline: "Parlons data.",
-  contactIntro: "Échangeons sur vos enjeux de plateforme, de migration ou d’industrialisation.",
+  contactIntro: "Une question sur mon parcours ou un projet de plateforme de données ? Échangeons.",
   projectTechnologies: "Technologies du projet",
   showMissions: "Voir les missions",
   hideMissions: "Masquer les missions",
-  profileStatementLead: "Je transforme les besoins data en systèmes",
-  profileStatementAccent: "fiables et durables.",
+  credential: "Certification",
 };
 
 export const sectionContent = {
-  about: { index: "02", title: "Profil" },
-  experience: { index: "03", title: "Parcours" },
-  skills: { index: "04", title: "Expertise" },
-  projects: { index: "05", title: "Projets" },
-  journal: { index: "06", title: "Photographie" },
-  education: { index: "07", title: "Formation" },
-  contact: { index: "08", title: "Contact" },
+  experience: "Parcours",
+  skills: "Expertise",
+  projects: "Projets",
+  education: "Formation & certification",
+  contact: "Contact",
 };
 
-export const profileFocus = ["Data Science", "BI", "Data Engineering"];
+export const mainTools = ["Microsoft Azure", "Snowflake", "Python", "Docker", "Git"];
 
 // PROJETS — descriptif fondé sur le README et les composants du dépôt riftlab-ai.
 export const projects: Project[] = [
@@ -87,8 +91,9 @@ export const projects: Project[] = [
     name: "Riftlab AI",
     category: "Data Engineering · League of Legends",
     description:
-      "Une plateforme d’analyse de parties de League of Legends : collecte des données via l’API Riot Games avec Python et Azure Functions, stockage dans Azure Blob Storage, puis transformation dans Snowflake avec dbt. Un tableau de bord Streamlit permet de suivre les performances d’un joueur, de comparer ses champions et de consulter son historique. Le pipeline intègre des contrôles d’intégrité, une traçabilité des exécutions et la reprise des traitements.",
-    technologies: ["Python", "API Riot Games", "Azure Functions", "Azure Blob Storage", "Snowflake", "dbt", "Streamlit"],
+      "J’ai conçu un pipeline Python qui collecte les parties de League of Legends via l’API Riot Games et les stocke dans Azure Blob Storage. Les modèles dbt transforment ces données dans Snowflake. Dans Streamlit, un joueur peut comparer ses champions et suivre ses performances au fil des parties.",
+    stages: ["API Riot Games", "Azure Functions", "Blob Storage", "Snowflake & dbt", "Streamlit"],
+    detail: "Chaque exécution laisse une trace. Des contrôles d’intégrité permettent de reprendre un traitement interrompu sans recharger les fichiers déjà validés.",
   },
 ];
 
@@ -202,7 +207,7 @@ export const contactItems: ContactItem[] = [
   {
     kind: "linkedin",
     label: "LinkedIn",
-    value: "linkedin.com/in/d-delhaye",
+    value: profile.linkedin.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""),
     href: profile.linkedin,
     external: true,
   },

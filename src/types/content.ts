@@ -49,5 +49,6 @@ export type Project = {
   name: string;
   category: string;
   description: string;
-  technologies: string[];
+  stages: string[];
+  detail: string;
 };

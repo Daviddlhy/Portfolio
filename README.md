@@ -115,13 +115,15 @@ Supprimez la compétence avec ses guillemets et la virgule voisine. Ne supprimez
 
 L’espace Projets présente **Riftlab AI** : ingestion Riot Games avec Python/Azure Functions, stockage Azure Blob, transformations Snowflake/dbt et dashboard Streamlit. Le descriptif est fondé sur le README et les composants du dépôt local `riftlab-ai`.
 
-Le tableau `projects` dans `src/data/content.ts` contient le nom, la catégorie, le descriptif et les technologies. Les expériences conservent uniquement leurs dates ; aucun résultat chiffré non vérifié n’est ajouté.
+Le tableau `projects` dans `src/data/content.ts` contient le nom, la catégorie, le descriptif, les étapes du traitement et un détail technique. Les expériences conservent uniquement leurs dates ; aucun résultat chiffré non vérifié n’est ajouté.
+
+La certification **Claude Certified Associate – Foundations** est affichée sur l’accueil et dans la section Formation. L’objet `certification` de `src/data/content.ts` regroupe son intitulé, le visuel officiel, la description et le lien vers le badge personnel Credly.
 
 ## 9. Espace Photographie
 
 L’espace Photographie contient une rubrique **Voyage au Japon** alimentée par `japanTravel` dans `src/data/content.ts`.
 
-Les originaux sont `public/profile.jpeg`, `public/japon-feuillage.jpg` et `public/japon-lanterne.jpg`. Le site sert leurs variantes WebP depuis `public/images`, selon la taille de l’écran. Après remplacement d’un original, lancez `npm run images:optimize` et versionnez les variantes générées. Les largeurs sont partagées avec `next.config.ts`. Pour modifier un titre, une légende ou un texte alternatif, éditez l’objet `japanTravel`.
+Les originaux sont `public/profile.jpeg`, `public/japon-feuillage.jpg` et `public/japon-lanterne.jpg`. Le portrait utilise le JPEG d’origine en couleur. Pour les photos du Japon, le site sert les variantes WebP depuis `public/images`, selon la taille de l’écran. Après remplacement d’un original, lancez `npm run images:optimize` et versionnez les variantes générées. Les largeurs sont partagées avec `next.config.ts`. Pour modifier un titre, une légende ou un texte alternatif, éditez l’objet `japanTravel`.
 
 ## 10. Modifier les coordonnées
 
@@ -139,10 +141,10 @@ Mettez également à jour les valeurs correspondantes dans `contactItems` afin q
 Ouvrez `src/app/globals.css`. Au début du fichier, repérez :
 
 ```css
---blue: #246bfd;
+--accent: #a63f3e;
 ```
 
-Remplacez `#246bfd` par le code du bleu principal. Les autres variables permettent d’ajuster le bleu nuit, le bleu clair et la couleur de fond.
+La variable `--accent` définit le terracotta des liens et des boutons. Les variables `--wave`, `--paper` et `--ink` règlent le motif rose, le fond et le texte.
 
 ## 12. Remplacer le CV
 
@@ -230,6 +232,7 @@ git revert IDENTIFIANT
 - `src/data/content.ts` : toutes les informations affichées.
 - `src/app/globals.css` : couleurs et styles globaux.
 - `src/components/portfolio/FluidPortfolio.tsx` : assemblage des sections.
+- `src/components/portfolio/Hero.tsx` : portrait, badge Credly et technologies principales.
 - `src/components/portfolio/PortfolioSections.tsx` : contenu rendu côté serveur et accordéons natifs.
 - `src/components/portfolio/Header.tsx` : suivi de la section visible et menu mobile accessible.
 - `src/components/portfolio/SectionHeading.tsx` : titres de section.
